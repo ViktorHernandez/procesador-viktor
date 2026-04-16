@@ -1,0 +1,16 @@
+id,nombre,edad,ciudad,salario,departamento,activo
+1,Ana García,28,Monterrey,35000,Tecnología,true
+2,Carlos López,45,CDMX,52000,Ventas,true
+3,María Hernández,32,Guadalajara,41000,Tecnología,true
+4,José Martínez,29,Monterrey,28000,Marketing,false
+5,Laura Rodríguez,38,CDMX,63000,Tecnología,true
+6,Pedro Sánchez,55,Tijuana,47000,Ventas,false
+7,Sofia Torres,24,Monterrey,31000,Marketing,true
+8,Diego Ramírez,41,Guadalajara,58000,Tecnología,true
+9,Valentina Cruz,36,CDMX,44000,Ventas,true
+10,Miguel Flores,27,Monterrey,29000,Marketing,false
+11,Isabella Morales,33,Guadalajara,39000,Tecnología,true
+12,Andrés Jiménez,48,CDMX,71000,Ventas,true
+13,Camila Reyes,26,Monterrey,33000,Tecnología,true
+14,Fernando Castro,52,Tijuana,55000,Ventas,false
+15,Daniela Vargas,31,Guadalajara,42000,Marketing,true

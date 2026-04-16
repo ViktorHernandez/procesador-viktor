@@ -1,0 +1,37 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - echo "Instalando dependencias"
+      - pip install --upgrade pip --quiet
+
+  pre_build:
+    commands:
+      - echo "Validando archivos fuente"
+      - test -f app/procesador.py || exit 1
+      - test -f app/datos.csv || exit 1
+      - echo "Construyendo imagen Docker desde ECR Public"
+      - docker build -t procesador-viktor .
+
+  build:
+    commands:
+      - echo "Ejecutando contenedor Docker"
+      - docker run --rm -e VERSION=$VERSION -v $(pwd)/app:/app procesador-viktor
+      - echo "Archivos generados:"
+      - ls -la app/
+
+  post_build:
+    commands:
+      - echo "Subiendo archivos a S3"
+      - aws s3 cp app/resultados.csv s3://$BUCKET_NAME/resultados.csv
+      - aws s3 cp app/backup.log s3://$BUCKET_NAME/backup.log
+      - aws s3 cp app/datos.csv s3://$BUCKET_NAME/datos.csv
+      - echo "Despliegue completado en bucket $BUCKET_NAME"
+
+artifacts:
+  files:
+    - app/resultados.csv
+    - app/backup.log
